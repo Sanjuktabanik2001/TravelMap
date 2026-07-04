@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: roamwise
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+
+  # NOTE: Do NOT run Ollama in Docker on Windows.
+  # Docker Desktop + WSL2 GPU passthrough is unreliable for LLM inference.
+  # Install Ollama natively from https://ollama.com/download
+  # Then run: ollama pull mistral && ollama pull qwen3 && ollama serve
+  # Ollama listens on http://localhost:11434
+
+volumes:
+  mongo_data:
+  redis_data:

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+
+# Vite
+client/dist/
+client/.vite/
+
+# TypeScript
+*.tsbuildinfo
+
+# Redis dump
+dump.rdb
+
+# Playwright
+playwright-report/
+test-results/
